@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#005a43" />
+  <title>Calculadora PRE-ISQ Ortopedia</title>
+  <style>
+    :root{
+      --verde:#005a43;
+      --verde2:#0b6f56;
+      --dorado:#c78b2d;
+      --fondo:#f7f6f1;
+      --blanco:#ffffff;
+      --texto:#1f2a27;
+      --borde:#d9d6ca;
+      --rojo:#9f2f2f;
+      --verdeClaro:#edf7f3;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--fondo);
+      color:var(--texto);
+    }
+    .wrap{
+      max-width:680px;
+      margin:0 auto;
+      padding:18px 14px 34px;
+    }
+    .card{
+      background:var(--blanco);
+      border:1px solid var(--borde);
+      border-radius:18px;
+      box-shadow:0 8px 28px rgba(0,0,0,.06);
+      overflow:hidden;
+    }
+    header{
+      padding:22px 20px 18px;
+      border-top:7px solid var(--verde);
+      text-align:center;
+    }
+    header h1{
+      margin:0;
+      color:var(--verde);
+      font-size:clamp(25px,6vw,38px);
+      line-height:1.05;
+    }
+    header p{
+      margin:10px 0 0;
+      color:#6a5c45;
+      font-size:15px;
+    }
+    .line{
+      height:2px;
+      background:linear-gradient(90deg,transparent,var(--dorado),transparent);
+      margin:18px 0 4px;
+    }
+    form{
+      padding:18px 18px 4px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+    }
+    @media(min-width:600px){
+      .grid{grid-template-columns:1fr 1fr}
+      .full{grid-column:1/-1}
+    }
+    label{
+      display:block;
+      font-weight:700;
+      color:var(--verde);
+      margin-bottom:6px;
+      font-size:14px;
+    }
+    input,select{
+      width:100%;
+      padding:12px 13px;
+      border:1px solid #bcb9ad;
+      border-radius:10px;
+      background:#fff;
+      font-size:16px;
+      color:var(--texto);
+      outline:none;
+    }
+    input:focus,select:focus{
+      border-color:var(--verde2);
+      box-shadow:0 0 0 3px rgba(11,111,86,.12);
+    }
+    .help{
+      font-size:12px;
+      color:#6a6a65;
+      margin-top:5px;
+    }
+    .buttons{
+      display:grid;
+      grid-template-columns:2fr 1fr;
+      gap:10px;
+      margin:18px 0 12px;
+    }
+    button{
+      border:0;
+      border-radius:12px;
+      padding:13px;
+      font-size:16px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .primary{
+      background:var(--verde);
+      color:#fff;
+    }
+    .secondary{
+      background:#e9e7df;
+      color:#333;
+    }
+    #resultado{
+      margin:14px 18px 18px;
+      border:1px solid var(--borde);
+      border-radius:15px;
+      padding:17px;
+      display:none;
+      text-align:center;
+    }
+    #resultado.bajo{
+      background:var(--verdeClaro);
+      border-color:#9bcab8;
+    }
+    #resultado.alto{
+      background:#fff0ef;
+      border-color:#d7aaa6;
+    }
+    .valor{
+      font-size:42px;
+      font-weight:900;
+      color:var(--verde);
+      letter-spacing:-1px;
+    }
+    .alto .valor{color:var(--rojo)}
+    .categoria{
+      margin-top:4px;
+      font-size:22px;
+      font-weight:900;
+    }
+    .detalle{
+      margin-top:9px;
+      font-size:13px;
+      color:#555;
+      line-height:1.45;
+    }
+    .nota{
+      margin:0 18px 18px;
+      background:#fbf8ef;
+      border-left:5px solid var(--dorado);
+      padding:13px 14px;
+      font-size:13px;
+      line-height:1.45;
+      border-radius:8px;
+    }
+    footer{
+      background:var(--verde);
+      color:#fff;
+      text-align:center;
+      padding:13px 16px;
+      font-size:12px;
+    }
+    .error{
+      color:var(--rojo);
+      font-weight:700;
+      font-size:13px;
+      margin-top:10px;
+      text-align:center;
+      display:none;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <header>
+        <h1>Calculadora PRE-ISQ Ortopedia</h1>
+        <p>Índice prequirúrgico de estratificación relativa de infección de sitio quirúrgico</p>
+        <div class="line"></div>
+      </header>
+
+      <form id="formulario" autocomplete="off">
+        <div class="grid">
+          <div>
+            <label for="edad">Edad (años)</label>
+            <input id="edad" type="number" min="18" max="120" step="1" placeholder="Ej. 58" required>
+          </div>
+
+          <div>
+            <label for="hb">Hemoglobina (g/dL)</label>
+            <input id="hb" type="number" min="1" max="25" step="0.1" placeholder="Ej. 13.8" required>
+          </div>
+
+          <div>
+            <label for="glucosa">Glucosa prequirúrgica (mg/dL)</label>
+            <input id="glucosa" type="number" min="20" max="1000" step="0.1" placeholder="Ej. 145" required>
+          </div>
+
+          <div>
+            <label for="dm">Diabetes mellitus</label>
+            <select id="dm" required>
+              <option value="">Selecciona</option>
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="tabaco">Tabaquismo activo</label>
+            <select id="tabaco" required>
+              <option value="">Selecciona</option>
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="asa">Clasificación ASA</label>
+            <select id="asa" required>
+              <option value="">Selecciona</option>
+              <option value="0">ASA I–II</option>
+              <option value="1">ASA III–IV</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="urgente">Naturaleza de la cirugía</label>
+            <select id="urgente" required>
+              <option value="">Selecciona</option>
+              <option value="0">Programada</option>
+              <option value="1">Urgente</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="region">Región anatómica</label>
+            <select id="region" required>
+              <option value="">Selecciona</option>
+              <option value="1">Segmento axial / miembro superior</option>
+              <option value="2">Cadera / rodilla</option>
+              <option value="3">Tibia / tobillo / pie</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button class="primary" type="submit">Calcular PRE_1</button>
+          <button class="secondary" type="button" id="limpiar">Limpiar</button>
+        </div>
+
+        <div id="error" class="error">Completa todos los campos antes de calcular.</div>
+      </form>
+
+      <section id="resultado" aria-live="polite">
+        <div>Índice PRE_1</div>
+        <div class="valor" id="valor">0.000</div>
+        <div class="categoria" id="categoria"></div>
+        <div class="detalle" id="detalle"></div>
+      </section>
+
+      <div class="nota">
+        <strong>Interpretación:</strong> PRE_1 &lt; 0.205 = bajo riesgo; PRE_1 ≥ 0.205 = alto riesgo.
+        El valor es un <strong>índice de estratificación relativa dentro de la muestra</strong> y no una estimación de riesgo absoluto hospitalario.
+        No sustituye el juicio clínico.
+      </div>
+
+      <footer>
+        Modelo PRE-ISQ Ortopedia · Calculadora basada en la ecuación de regresión logística de la tesis
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const f = document.getElementById('formulario');
+    const res = document.getElementById('resultado');
+    const error = document.getElementById('error');
+
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const ids = ['edad','hb','glucosa','dm','tabaco','asa','urgente','region'];
+      const faltan = ids.some(id => document.getElementById(id).value === '');
+      if (faltan) {
+        error.style.display = 'block';
+        res.style.display = 'none';
+        return;
+      }
+      error.style.display = 'none';
+
+      const edad = Number(document.getElementById('edad').value);
+      const hb = Number(document.getElementById('hb').value);
+      const glucosa = Number(document.getElementById('glucosa').value);
+      const dm = Number(document.getElementById('dm').value);
+      const tabaco = Number(document.getElementById('tabaco').value);
+      const asa = Number(document.getElementById('asa').value);
+      const urgente = Number(document.getElementById('urgente').value);
+      const region = Number(document.getElementById('region').value);
+
+      const region2 = region === 2 ? 1 : 0;
+      const region3 = region === 3 ? 1 : 0;
+
+      const logit =
+          0.095
+        - 0.157 * (edad / 10)
+        + 0.597 * dm
+        + 0.681 * tabaco
+        - 0.126 * hb
+        + 0.077 * (glucosa / 10)
+        + 0.481 * asa
+        - 0.855 * urgente
+        + 0.823 * region2
+        + 0.499 * region3;
+
+      const pre1 = 1 / (1 + Math.exp(-logit));
+      const alto = pre1 >= 0.205;
+
+      document.getElementById('valor').textContent = pre1.toFixed(3);
+      document.getElementById('categoria').textContent =
+        alto ? 'ALTO RIESGO RELATIVO' : 'BAJO RIESGO RELATIVO';
+
+      document.getElementById('detalle').textContent =
+        alto
+          ? 'PRE_1 ≥ 0.205. Considerar vigilancia estrecha y medidas preventivas individualizadas.'
+          : 'PRE_1 < 0.205. Menor probabilidad relativa de ISQ dentro de la muestra.';
+
+      res.className = alto ? 'alto' : 'bajo';
+      res.style.display = 'block';
+      res.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+
+    document.getElementById('limpiar').addEventListener('click', () => {
+      f.reset();
+      res.style.display = 'none';
+      error.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
